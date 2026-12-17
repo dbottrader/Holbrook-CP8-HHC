@@ -20,7 +20,8 @@
     "producer_authentication",
     "receipt_sequence",
     "previous_receipt_sha256",
-    "receipt_sha256"
+    "receipt_sha256",
+    "integrity_proof"
   ],
   "properties": {
     "schema_version": {
@@ -300,6 +301,48 @@
     "receipt_sha256": {
       "type": "string",
       "pattern": "^[a-f0-9]{64}$"
+    },
+    "integrity_proof": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "proof_reference"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "DETACHED_SIGNATURE",
+                "TRANSPARENCY_LOG",
+                "EXTERNAL_TIMESTAMP",
+                "APPEND_ONLY_STORE"
+              ]
+            },
+            "proof_reference": {
+              "type": "string",
+              "minLength": 1
+            },
+            "proof_digest": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "key_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      ]
     }
   },
   "allOf": [
