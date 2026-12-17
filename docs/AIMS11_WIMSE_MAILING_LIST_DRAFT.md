@@ -16,7 +16,7 @@ CP8/ASIN-HHC has existing provenance and signature-verification components, but 
 - Proposed schema: specs/aims11-cp8-receipt.schema.json
 - Mapping and current limitations: docs/AIMS11_CP8_MAPPING.md
 
-For comparison, the revisions checked on 2026-12-16 were Gilda `draft-gilda-audit-agent-audit-record-04` (-04), Thaha & Shamsudeen `draft-thaha-wimse-agent-evidence-binding-05` (-05), Zambo `draft-zambo-aer1-wimse-mapping-02` (-02), and Munoz `draft-munoz-wimse-authorization-evidence-02` (-02). These are individual Internet-Draft proposals, not adopted standards; CP8 does not claim to implement their respective formats or demonstrate interoperability. Please check Datatracker for newer revisions before relying on these version numbers.
+For comparison, the revisions checked on 2026-12-16 were Gilda -04 (`draft-gilda-audit-agent-audit-record-04`), Thaha & Shamsudeen -05 (`draft-thaha-wimse-agent-evidence-binding-05`), Zambo -02 (`draft-zambo-aer1-wimse-mapping-02`), and Munoz -02 (`draft-munoz-wimse-authorization-evidence-02`). These are individual Internet-Draft proposals, not adopted standards; CP8 does not claim to implement their respective formats or demonstrate interoperability. Please check Datatracker for newer revisions before relying on these version numbers.
 
 The proposed schema is an implementation experiment, not an IETF-defined format or a claim of AIMS compliance. Its included sample is deliberately digest-only (no detached signature or external integrity anchor), so it is not itself tamper-evident evidence. I would appreciate feedback on the field mapping, JCS/hash contract, and whether a separate consumer-verification record is a useful interoperability boundary.
 
