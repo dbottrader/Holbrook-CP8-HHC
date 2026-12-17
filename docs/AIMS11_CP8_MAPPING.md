@@ -73,7 +73,7 @@ For interoperable implementations, use RFC 8785 JSON Canonicalization Scheme (JC
 The example in `tests/fixtures/aims11-receipt-valid.json` has this expected digest:
 
 ```
-ab4d5ed0d7cf891a3da313dc2fd8b57caecf968d08afdbd32ac1aeb4ebf9c628
+07e461ad03047c7993a95dfefe8c09bdf617a45ab5a5e7a45f166bae7fffa380
 ```
 
 This digest is a test vector, not an existing production receipt or a claim that a live CP8 event has been emitted.
