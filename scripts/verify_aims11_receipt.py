@@ -23,7 +23,7 @@ REQUIRED = {
     "delegated_subject", "resource", "decision", "timestamp",
     "correlation_id", "posture", "remediation",
     "producer_authentication", "receipt_sequence",
-    "previous_receipt_sha256", "receipt_sha256",
+    "previous_receipt_sha256", "receipt_sha256", "integrity_proof",
 }
 
 
@@ -88,13 +88,14 @@ def verify_receipt(receipt: dict[str, Any]) -> tuple[bool, str, str]:
         return False, "INVALID_RECEIPT_SHA256", ""
     body = dict(receipt)
     del body["receipt_sha256"]
+    body.pop("integrity_proof", None)
     try:
         actual = hashlib.sha256(canonical_bytes(body)).hexdigest()
     except (TypeError, ValueError) as exc:
         return False, f"CANONICALIZATION_ERROR:{exc}", ""
     if actual != claimed:
         return False, "DIGEST_MISMATCH", actual
-    return True, "PASS", actual
+    return True, ("PASS_DIGEST_ONLY" if receipt.get("integrity_proof") is None else "DIGEST_PASS_PROOF_NOT_VERIFIED"), actual
 
 
 def main() -> int:
