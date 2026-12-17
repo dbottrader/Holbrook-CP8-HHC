@@ -1,0 +1,41 @@
+{
+  "schema_version": "cp8-aims11-receipt-v1",
+  "event_id": "123e4567-e89b-12d3-a456-426614174001",
+  "event_type": "authorization_decision",
+  "agent_identity": {
+    "authenticated_agent_identifier": "spiffe://example.org/agent/worker-7",
+    "identifier_type": "WIMSE_URI",
+    "cp8_registry_id": "CP8-001",
+    "handle": "ace",
+    "platform_label": "example-runtime"
+  },
+  "delegated_subject": null,
+  "resource": {
+    "resource_identifier": "https://api.example.org/data/42",
+    "resource_type": "http_api",
+    "tool": "data-reader",
+    "contract_version": "1.0"
+  },
+  "decision": {
+    "requested_action": "read",
+    "authorization_decision": "ALLOW",
+    "policy_ref": "policy://example/read-v1"
+  },
+  "timestamp": "2026-12-16T12:00:00Z",
+  "correlation_id": "urn:uuid:123e4567-e89b-12d3-a456-426614174000",
+  "posture": {
+    "assessment_status": "ASSESSED",
+    "risk_state": "LOW",
+    "source": "runtime-policy-engine",
+    "observed_at": "2026-12-16T12:00:00Z"
+  },
+  "remediation": null,
+  "producer_authentication": {
+    "mode": "UNSIGNED",
+    "signing_key_id": null
+  },
+  "receipt_sequence": 1,
+  "previous_receipt_sha256": null,
+  "receipt_sha256": "07e461ad03047c7993a95dfefe8c09bdf617a45ab5a5e7a45f166bae7fffa380",
+  "integrity_proof": null
+}

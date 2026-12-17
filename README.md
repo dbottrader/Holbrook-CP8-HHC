@@ -101,6 +101,9 @@ These rules separate probabilistic assistance from authoritative execution. Mode
 | `gpu-mesh/` | Volunteer inference coordinator and CPU/Ollama workers | Active, promotion HOLD |
 | `ARCHITECTURE.md` | Distributed node architecture | Implemented |
 | `docs/PUBLIC_PROVENANCE_RECORD.md` | Public chronology and evidence boundary | Maintained |
+| `docs/AIMS11_CP8_MAPPING.md` | E1 proposal and gap assessment for WIMSE AIMS §11 | Draft / HOLD |
+| `specs/aims11-cp8-receipt.schema.json` | Proposed producer receipt schema | Draft / HOLD |
+| `specs/aims11-cp8-verification.schema.json` | Separate consumer verification record | Draft / HOLD |
 | `provenance/public-record.json` | Machine-readable provenance summary | Maintained |
 | `CITATION.cff` | Citation metadata | Maintained |
 | `LICENSE` | MIT open-source license | Active |

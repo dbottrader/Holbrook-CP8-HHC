@@ -208,3 +208,20 @@ Dennis Christie / CP8 is the human steward and project anchor. Agents are assist
 ---
 
 **End of agent entry point.**
+
+
+## AIMS Section 11 mapping (2026-12-16)
+
+A new E1 implementation proposal and gap assessment is maintained in:
+
+```text
+specs/aims11-cp8-receipt.schema.json
+specs/aims11-cp8-verification.schema.json
+docs/AIMS11_CP8_MAPPING.md
+docs/AIMS11_WIMSE_MAILING_LIST_DRAFT.md
+scripts/verify_aims11_receipt.py
+tests/test_aims11_receipt.py
+tests/fixtures/aims11-receipt-valid.json
+```
+
+This mapping is explicitly NOT a conformance declaration. Existing CP8 identity, packet, DAR-P, and receipt artifacts must not be represented as a complete AIMS §11 event until the documented field, authentication, tamper-evidence, replay, and independent-review gates pass.

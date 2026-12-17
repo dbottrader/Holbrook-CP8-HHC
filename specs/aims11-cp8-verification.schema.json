@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/dbottrader/Holbrook-CP8-HHC/blob/main/specs/aims11-cp8-verification.schema.json",
+  "title": "CP8 AIMS11 Consumer Verification Record",
+  "description": "Separate consumer-created observation linked to an immutable producer receipt. It is not inserted into or used to mutate the producer receipt hash.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "verification_id",
+    "receipt_sha256",
+    "verifier_id",
+    "verified_at",
+    "result",
+    "checks"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "cp8-aims11-verification-v1"
+    },
+    "verification_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "receipt_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "verifier_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "verified_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "result": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "HOLD"
+      ]
+    },
+    "checks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "check",
+          "result"
+        ],
+        "properties": {
+          "check": {
+            "type": "string",
+            "minLength": 1
+          },
+          "result": {
+            "enum": [
+              "PASS",
+              "FAIL",
+              "HOLD",
+              "NOT_RUN"
+            ]
+          },
+          "evidence_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "replay_artifact_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "trust_assessment": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}
