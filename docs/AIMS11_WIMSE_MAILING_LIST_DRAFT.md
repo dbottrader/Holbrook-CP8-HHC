@@ -1,0 +1,24 @@
+Subject: CP8 implementation note: separating producer audit events from consumer verification
+
+Hello WIMSE,
+
+I have been reviewing AIMS -01, Section 11, alongside the current individual audit/evidence-format drafts.
+
+One implementation question I would value feedback on is whether it is useful to keep the producer's event-time assertion separate from later consumer verification observations.
+
+The producer record can preserve the event-time facts: authenticated agent identifier, delegated subject when present, resource/tool, requested action and authorization decision, timestamp and request/transaction correlation identifier, posture/risk state, and any remediation event and cause.
+
+A later verifier has a different role and timestamp. Its replay result (PASS, FAIL, or HOLD), checks performed, verifier identity, and evidence references can be stored as a separate record linked to the producer receipt digest. That avoids rewriting the producer's event when another verifier reaches a different conclusion.
+
+CP8/ASIN-HHC has existing provenance and signature-verification components, but I do not claim that the current repository already satisfies all seven AIMS fields or implements the formats in the related drafts. I have prepared an E1 proposal and a field-by-field gap assessment here:
+
+- https://github.com/dbottrader/Holbrook-CP8-HHC/tree/work/aims11-mapping-2026-12-16
+- Proposed schema: specs/aims11-cp8-receipt.schema.json
+- Mapping and current limitations: docs/AIMS11_CP8_MAPPING.md
+
+The proposed schema is an implementation experiment, not an IETF-defined format or a claim of AIMS compliance. I would appreciate feedback on the field mapping, JCS/hash contract, and whether a separate consumer-verification record is a useful interoperability boundary.
+
+Regards,
+Dennis M. Christie
+GitHub: @dbottrader
+ASIN-HHC / CP8
