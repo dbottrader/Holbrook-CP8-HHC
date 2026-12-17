@@ -18,7 +18,7 @@ class AIMS11ReceiptTests(unittest.TestCase):
         self.assertEqual(digest, self.receipt["receipt_sha256"])
         self.assertEqual(
             digest,
-            "ab4d5ed0d7cf891a3da313dc2fd8b57caecf968d08afdbd32ac1aeb4ebf9c628",
+            "07e461ad03047c7993a95dfefe8c09bdf617a45ab5a5e7a45f166bae7fffa380",
         )
 
     def test_payload_tampering_fails(self):
