@@ -25,10 +25,10 @@ class AIMS11ReceiptTests(unittest.TestCase):
     def test_integrity_proof_envelope_is_outside_body_digest(self):
         altered = copy.deepcopy(self.receipt)
         altered["integrity_proof"] = {
-            "kind": "DETACHED_SIGNATURE",
+            "kind": "TRANSPARENCY_LOG",
             "proof_reference": "urn:example:signature-envelope:1",
             "proof_digest": self.receipt["receipt_sha256"],
-            "key_id": "test-key-1",
+            "key_id": None,
         }
         ok, status, digest = verify_receipt(altered)
         self.assertTrue(ok, status)
@@ -55,6 +55,28 @@ class AIMS11ReceiptTests(unittest.TestCase):
         ok, status, _ = verify_receipt(altered)
         self.assertFalse(ok)
         self.assertTrue(status.startswith("MISSING_FIELDS:"))
+
+    def test_signed_mode_requires_detached_signature_proof(self):
+        altered = copy.deepcopy(self.receipt)
+        altered["producer_authentication"] = {
+            "mode": "SIGNED",
+            "signing_key_id": "test-key-1",
+        }
+        ok, status, _ = verify_receipt(altered)
+        self.assertFalse(ok)
+        self.assertEqual(status, "SIGNED_MODE_REQUIRES_KEY_AND_DETACHED_SIGNATURE")
+
+    def test_proof_digest_must_bind_receipt_digest(self):
+        altered = copy.deepcopy(self.receipt)
+        altered["integrity_proof"] = {
+            "kind": "TRANSPARENCY_LOG",
+            "proof_reference": "urn:example:log-entry:1",
+            "proof_digest": "0" * 64,
+            "key_id": None,
+        }
+        ok, status, _ = verify_receipt(altered)
+        self.assertFalse(ok)
+        self.assertEqual(status, "INTEGRITY_PROOF_DIGEST_MISMATCH")
 
     def test_non_genesis_requires_previous_hash(self):
         altered = copy.deepcopy(self.receipt)
