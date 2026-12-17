@@ -106,7 +106,9 @@ def verify_receipt(receipt: dict[str, Any]) -> tuple[bool, str, str]:
         return False, f"CANONICALIZATION_ERROR:{exc}", ""
     if actual != claimed:
         return False, "DIGEST_MISMATCH", actual
-    return True, ("PASS_DIGEST_ONLY" if receipt.get("integrity_proof") is None else "DIGEST_PASS_PROOF_NOT_VERIFIED"), actual
+    if proof is None:
+        return False, "HOLD_NO_INTEGRITY_PROOF", actual
+    return False, "HOLD_PROOF_NOT_VERIFIED", actual
 
 
 def main() -> int:
