@@ -14,9 +14,9 @@ class AIMS11ReceiptTests(unittest.TestCase):
 
     def test_reference_vector_passes(self):
         ok, status, digest = verify_receipt(self.receipt)
-        self.assertTrue(ok, status)
+        self.assertFalse(ok)
         self.assertEqual(digest, self.receipt["receipt_sha256"])
-        self.assertEqual(status, "PASS_DIGEST_ONLY")
+        self.assertEqual(status, "HOLD_NO_INTEGRITY_PROOF")
         self.assertEqual(
             digest,
             "07e461ad03047c7993a95dfefe8c09bdf617a45ab5a5e7a45f166bae7fffa380",
@@ -31,8 +31,8 @@ class AIMS11ReceiptTests(unittest.TestCase):
             "key_id": None,
         }
         ok, status, digest = verify_receipt(altered)
-        self.assertTrue(ok, status)
-        self.assertEqual(status, "DIGEST_PASS_PROOF_NOT_VERIFIED")
+        self.assertFalse(ok)
+        self.assertEqual(status, "HOLD_PROOF_NOT_VERIFIED")
         self.assertEqual(digest, self.receipt["receipt_sha256"])
 
     def test_payload_tampering_fails(self):
