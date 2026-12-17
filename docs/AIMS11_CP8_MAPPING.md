@@ -66,19 +66,19 @@ Design choices:
 
 ## Hash and replay contract
 
-The proposed receipt digest is SHA-256 over the UTF-8 bytes of the canonical JSON representation of the receipt object with `receipt_sha256` omitted.
+The proposed receipt digest is SHA-256 over the UTF-8 bytes of the canonical JSON representation of the producer event body with both `receipt_sha256` and the outer `integrity_proof` envelope omitted. The proof envelope is detached from the hashed event body so a signature or external anchor can bind the resulting digest without creating a circular hash.
 
 For interoperable implementations, use RFC 8785 JSON Canonicalization Scheme (JCS), not merely an informal instruction to sort keys. This CP8 profile further restricts numeric values to integers in the IEEE-754 safe-integer range and uses fixed ASCII property names so the included reference implementation can be checked against the JCS data model. Do not add floating-point values without updating the canonicalization implementation and test vectors.
 
-The example in `tests/fixtures/aims11-receipt-valid.json` has this expected digest:
+The digest-only test vector in `tests/fixtures/aims11-receipt-digest-vector.json` has this expected digest:
 
 ```
 07e461ad03047c7993a95dfefe8c09bdf617a45ab5a5e7a45f166bae7fffa380
 ```
 
-This digest is a test vector, not an existing production receipt or a claim that a live CP8 event has been emitted.
+This digest is a test vector, not an existing production receipt or a claim that a live CP8 event has been emitted. Its `integrity_proof` is deliberately null, so it proves only that the body digest recomputes; it is not tamper-evident evidence and does not satisfy AIMS §11's tamper-evidence requirement.
 
-A hash chain is an additional ordering/integrity aid. It does not establish authorship, trusted time, completeness, or authorization correctness. Detached signatures, trusted key discovery, retention, and external timestamping are separate controls.
+A hash chain is an additional ordering/integrity aid. It does not establish authorship, trusted time, completeness, or authorization correctness. A deployment must attach and verify a detached signature, transparency-log inclusion proof, external timestamp, or independently controlled append-only-store proof. A null proof is a hard promotion HOLD. The reference verifier reports `PASS_DIGEST_ONLY` or `DIGEST_PASS_PROOF_NOT_VERIFIED`; it does not claim to validate the external proof.
 
 ## Verification-state separation
 
