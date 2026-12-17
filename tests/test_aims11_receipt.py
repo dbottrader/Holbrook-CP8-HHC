@@ -5,7 +5,7 @@ from pathlib import Path
 
 from scripts.verify_aims11_receipt import verify_receipt
 
-FIXTURE = Path(__file__).parent / "fixtures" / "aims11-receipt-valid.json"
+FIXTURE = Path(__file__).parent / "fixtures" / "aims11-receipt-digest-vector.json"
 
 
 class AIMS11ReceiptTests(unittest.TestCase):
@@ -21,6 +21,19 @@ class AIMS11ReceiptTests(unittest.TestCase):
             digest,
             "07e461ad03047c7993a95dfefe8c09bdf617a45ab5a5e7a45f166bae7fffa380",
         )
+
+    def test_integrity_proof_envelope_is_outside_body_digest(self):
+        altered = copy.deepcopy(self.receipt)
+        altered["integrity_proof"] = {
+            "kind": "DETACHED_SIGNATURE",
+            "proof_reference": "urn:example:signature-envelope:1",
+            "proof_digest": self.receipt["receipt_sha256"],
+            "key_id": "test-key-1",
+        }
+        ok, status, digest = verify_receipt(altered)
+        self.assertTrue(ok, status)
+        self.assertEqual(status, "DIGEST_PASS_PROOF_NOT_VERIFIED")
+        self.assertEqual(digest, self.receipt["receipt_sha256"])
 
     def test_payload_tampering_fails(self):
         altered = copy.deepcopy(self.receipt)
