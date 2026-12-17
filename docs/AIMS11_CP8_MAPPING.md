@@ -78,7 +78,7 @@ The digest-only test vector in `tests/fixtures/aims11-receipt-digest-vector.json
 
 This digest is a test vector, not an existing production receipt or a claim that a live CP8 event has been emitted. Its `integrity_proof` is deliberately null, so it proves only that the body digest recomputes; it is not tamper-evident evidence and does not satisfy AIMS §11's tamper-evidence requirement.
 
-A hash chain is an additional ordering/integrity aid. It does not establish authorship, trusted time, completeness, or authorization correctness. A deployment must attach and verify a detached signature, transparency-log inclusion proof, external timestamp, or independently controlled append-only-store proof. A null proof is a hard promotion HOLD. The reference verifier reports `PASS_DIGEST_ONLY` or `DIGEST_PASS_PROOF_NOT_VERIFIED`; it does not claim to validate the external proof.
+A hash chain is an additional ordering/integrity aid. It does not establish authorship, trusted time, completeness, or authorization correctness. A deployment must attach and verify a detached signature, transparency-log inclusion proof, external timestamp, or independently controlled append-only-store proof. A null proof is a hard promotion HOLD. The reference verifier fails closed with `HOLD_NO_INTEGRITY_PROOF` or `HOLD_PROOF_NOT_VERIFIED`; it does not claim to validate the external proof.
 
 ## Verification-state separation
 
