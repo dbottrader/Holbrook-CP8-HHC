@@ -312,7 +312,8 @@
           "additionalProperties": false,
           "required": [
             "kind",
-            "proof_reference"
+            "proof_reference",
+            "proof_digest"
           ],
           "properties": {
             "kind": {
@@ -386,6 +387,75 @@
           },
           "remediation": {
             "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "producer_authentication": {
+            "properties": {
+              "mode": {
+                "const": "SIGNED"
+              }
+            },
+            "required": [
+              "mode"
+            ]
+          }
+        },
+        "required": [
+          "producer_authentication"
+        ]
+      },
+      "then": {
+        "properties": {
+          "producer_authentication": {
+            "properties": {
+              "signing_key_id": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "integrity_proof": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "DETACHED_SIGNATURE"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "producer_authentication": {
+            "properties": {
+              "mode": {
+                "const": "UNSIGNED"
+              }
+            },
+            "required": [
+              "mode"
+            ]
+          }
+        },
+        "required": [
+          "producer_authentication"
+        ]
+      },
+      "then": {
+        "properties": {
+          "producer_authentication": {
+            "properties": {
+              "signing_key_id": {
+                "type": "null"
+              }
+            }
           }
         }
       }
