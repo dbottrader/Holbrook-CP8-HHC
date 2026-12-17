@@ -16,7 +16,7 @@ CP8/ASIN-HHC has existing provenance and signature-verification components, but 
 - Proposed schema: specs/aims11-cp8-receipt.schema.json
 - Mapping and current limitations: docs/AIMS11_CP8_MAPPING.md
 
-The proposed schema is an implementation experiment, not an IETF-defined format or a claim of AIMS compliance. I would appreciate feedback on the field mapping, JCS/hash contract, and whether a separate consumer-verification record is a useful interoperability boundary.
+The proposed schema is an implementation experiment, not an IETF-defined format or a claim of AIMS compliance. Its included sample is deliberately digest-only (no detached signature or external integrity anchor), so it is not itself tamper-evident evidence. I would appreciate feedback on the field mapping, JCS/hash contract, and whether a separate consumer-verification record is a useful interoperability boundary.
 
 Regards,
 Dennis M. Christie
