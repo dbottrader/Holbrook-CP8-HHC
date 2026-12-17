@@ -16,6 +16,7 @@ class AIMS11ReceiptTests(unittest.TestCase):
         ok, status, digest = verify_receipt(self.receipt)
         self.assertTrue(ok, status)
         self.assertEqual(digest, self.receipt["receipt_sha256"])
+        self.assertEqual(status, "PASS_DIGEST_ONLY")
         self.assertEqual(
             digest,
             "07e461ad03047c7993a95dfefe8c09bdf617a45ab5a5e7a45f166bae7fffa380",
