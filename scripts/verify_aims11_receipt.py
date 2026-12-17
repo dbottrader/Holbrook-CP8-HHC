@@ -83,9 +83,20 @@ def verify_receipt(receipt: dict[str, Any]) -> tuple[bool, str, str]:
         return False, "GENESIS_PREVIOUS_HASH_MUST_BE_NULL", ""
     if seq > 1 and (not isinstance(prev, str) or not HEX64.fullmatch(prev)):
         return False, "NON_GENESIS_PREVIOUS_HASH_REQUIRED", ""
+    auth = receipt.get("producer_authentication")
+    proof = receipt.get("integrity_proof")
+    if not isinstance(auth, dict) or auth.get("mode") not in {"SIGNED", "UNSIGNED", "UNKNOWN"}:
+        return False, "INVALID_PRODUCER_AUTHENTICATION", ""
+    if auth.get("mode") == "SIGNED":
+        if not isinstance(auth.get("signing_key_id"), str) or not isinstance(proof, dict) or proof.get("kind") != "DETACHED_SIGNATURE":
+            return False, "SIGNED_MODE_REQUIRES_KEY_AND_DETACHED_SIGNATURE", ""
+    if auth.get("mode") == "UNSIGNED" and auth.get("signing_key_id") is not None:
+        return False, "UNSIGNED_MODE_MUST_NOT_NAME_SIGNING_KEY", ""
     claimed = receipt.get("receipt_sha256")
     if not isinstance(claimed, str) or not HEX64.fullmatch(claimed):
         return False, "INVALID_RECEIPT_SHA256", ""
+    if isinstance(proof, dict) and proof.get("proof_digest") != claimed:
+        return False, "INTEGRITY_PROOF_DIGEST_MISMATCH", ""
     body = dict(receipt)
     del body["receipt_sha256"]
     body.pop("integrity_proof", None)
