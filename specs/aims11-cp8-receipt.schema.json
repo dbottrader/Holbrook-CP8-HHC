@@ -1,0 +1,351 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/dbottrader/Holbrook-CP8-HHC/blob/main/specs/aims11-cp8-receipt.schema.json",
+  "title": "CP8 AIMS Section 11 Provenance Receipt",
+  "description": "CP8 implementation profile for recording AIMS Section 11 audit-event fields. This schema is an implementation proposal, not an IETF-defined format or a claim of AIMS conformance.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "event_id",
+    "event_type",
+    "agent_identity",
+    "delegated_subject",
+    "resource",
+    "decision",
+    "timestamp",
+    "correlation_id",
+    "posture",
+    "remediation",
+    "producer_authentication",
+    "receipt_sequence",
+    "previous_receipt_sha256",
+    "receipt_sha256"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "cp8-aims11-receipt-v1"
+    },
+    "event_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "event_type": {
+      "enum": [
+        "authorization_decision",
+        "remediation"
+      ]
+    },
+    "agent_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "authenticated_agent_identifier",
+        "identifier_type"
+      ],
+      "properties": {
+        "authenticated_agent_identifier": {
+          "type": "string",
+          "minLength": 1
+        },
+        "identifier_type": {
+          "enum": [
+            "WIMSE_URI",
+            "SPIFFE_ID",
+            "CP8_UUID",
+            "OTHER"
+          ]
+        },
+        "cp8_registry_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "handle": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "platform_label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "delegated_subject": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "subject_identifier",
+            "subject_type",
+            "attribution_method"
+          ],
+          "properties": {
+            "subject_identifier": {
+              "type": "string",
+              "minLength": 1
+            },
+            "subject_type": {
+              "enum": [
+                "user",
+                "system",
+                "agent",
+                "other"
+              ]
+            },
+            "attribution_method": {
+              "enum": [
+                "cryptographically_bound",
+                "asserted",
+                "unknown"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "resource_identifier",
+        "resource_type"
+      ],
+      "properties": {
+        "resource_identifier": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resource_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tool": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "contract_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "decision": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "requested_action",
+            "authorization_decision"
+          ],
+          "properties": {
+            "requested_action": {
+              "type": "string",
+              "minLength": 1
+            },
+            "authorization_decision": {
+              "enum": [
+                "ALLOW",
+                "DENY",
+                "INDETERMINATE",
+                "NOT_EVALUATED"
+              ]
+            },
+            "policy_ref": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "posture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assessment_status",
+        "risk_state"
+      ],
+      "properties": {
+        "assessment_status": {
+          "enum": [
+            "ASSESSED",
+            "NOT_ASSESSED",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "risk_state": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "observed_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      }
+    },
+    "remediation": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "cause"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "HOLD",
+                "REJECT",
+                "REVOKED",
+                "PRIVILEGES_REDUCED",
+                "SESSION_TERMINATED",
+                "TOKEN_DISCARDED",
+                "REAUTHORIZED",
+                "OTHER"
+              ]
+            },
+            "cause": {
+              "type": "string",
+              "minLength": 1
+            },
+            "related_event_id": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uuid"
+            }
+          }
+        }
+      ]
+    },
+    "producer_authentication": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "signing_key_id"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "SIGNED",
+            "UNSIGNED",
+            "UNKNOWN"
+          ]
+        },
+        "signing_key_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "receipt_sequence": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "previous_receipt_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "receipt_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "authorization_decision"
+          }
+        },
+        "required": [
+          "event_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "decision": {
+            "type": "object"
+          },
+          "remediation": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "remediation"
+          }
+        },
+        "required": [
+          "event_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "decision": {
+            "type": "null"
+          },
+          "remediation": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  ]
+}
