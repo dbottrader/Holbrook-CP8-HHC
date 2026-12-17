@@ -90,6 +90,10 @@ The consumer record references the producer receipt digest and is independently 
 
 This separation does not make the producer record trustworthy by itself. Verifiers still need trusted identity/key material, a defined replay procedure, input lineage, and a way to assess whether the evidence is complete.
 
+## Current WIMSE tracker context
+
+The existing AIMS tracker already has adjacent work: [issue #161](https://github.com/ietf-wg-wimse/draft-ietf-wimse-aims/issues/161) debates whether the framework should normatively require tamper-evident audit logs, while [PR #188](https://github.com/ietf-wg-wimse/draft-ietf-wimse-aims/pull/188) addresses capture coverage and source dependence in audit records. The CP8 producer/consumer separation proposal is narrower and should be presented as complementary technical discussion, not as a duplicate issue or as a claim that those discussions are resolved.
+
 ## Related record-format work (status checked 2026-12-16)
 
 These are proposals/Internet-Drafts, not four accepted standards. Versions and mechanisms change; compare the current revisions before citing them.
