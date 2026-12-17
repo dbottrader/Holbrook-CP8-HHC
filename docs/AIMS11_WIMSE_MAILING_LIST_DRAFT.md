@@ -4,7 +4,7 @@ Hello WIMSE,
 
 I have been reviewing AIMS -01, Section 11, alongside the current individual audit/evidence-format drafts.
 
-One implementation question I would value feedback on is whether it is useful to keep the producer's event-time assertion separate from later consumer verification observations.
+I recognize the current AIMS discussion includes audit capture coverage/source dependence (PR #188) and whether tamper-evident logs should be a normative requirement (issue #161). My narrower implementation question is whether it is useful to keep the producer's event-time assertion separate from later consumer verification observations.
 
 The producer record can preserve the event-time facts: authenticated agent identifier, delegated subject when present, resource/tool, requested action and authorization decision, timestamp and request/transaction correlation identifier, posture/risk state, and any remediation event and cause.
 
